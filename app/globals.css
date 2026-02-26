@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-surface: var(--surface);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
+
+@layer base {
+  :root {
+    /* Base Palette */
+    --deep-forest: #25671F;
+    --leaf-green: #48A111;
+    --sun-yellow: #F2B50C;
+    --warm-white: #F6F0F0;
+
+    /* Semantic Roles */
+    --bg: var(--warm-white);
+    --surface: #FFFFFF;
+    --text: #1A1A1A;
+    --muted: #666666;
+    --border: #E5E5E5;
+    --primary: var(--deep-forest);
+    --secondary: var(--leaf-green);
+    --accent: var(--sun-yellow);
+    --accent-foreground: #25671F;
+    /* Deep Forest for contrast */
+
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: var(--border);
+    transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-plus-jakarta), var(--font-inter), ui-sans-serif, system-ui;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold tracking-tight text-primary;
+    line-height: 1.2;
+  }
+
+  h1 {
+    @apply text-4xl mb-6;
+  }
+
+  h2 {
+    @apply text-3xl mb-4;
+  }
+
+  h3 {
+    @apply text-2xl mb-3;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-sm;
+  }
+}
